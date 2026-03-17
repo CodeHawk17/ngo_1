@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Children of the World (India) Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+
+    :root{--sky:#4da3d9;--gold:#f2b705;--dark:#0d2137;--blue:#1a6fa8;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:#f0f8ff;color:#222;}
+    header{background:linear-gradient(135deg,#0d2137,#1a6fa8,#4da3d9);padding:0 60px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 4px 30px rgba(0,0,0,0.25);height:80px;}
+    .brand-link{display:flex;align-items:center;gap:14px;text-decoration:none;}
+    .brand-link img{width:52px;height:52px;object-fit:contain;background:white;border-radius:12px;padding:6px;}
+    .brand-name{font-family:'Playfair Display',serif;font-size:18px;color:white;line-height:1.3;max-width:220px;}
+    nav{display:flex;align-items:center;gap:4px;}
+    nav a{color:rgba(255,255,255,0.85);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;transition:all 0.2s;}
+    nav a:hover{background:rgba(255,255,255,0.15);color:white;}
+    nav a.donate-nav{background:#f2b705;color:#0d2137;font-weight:700;border-radius:20px;padding:8px 18px;}
+    nav a.donate-nav:hover{background:#ffc825;}
+    .back-btn{margin:16px 50px;padding:9px 20px;border:none;border-radius:8px;background:#4da3d9;color:white;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;transition:0.2s;}
+    .back-btn:hover{background:#1a6fa8;}
+    .page-hero{background:linear-gradient(135deg,#0d2137,#1a6fa8,#4da3d9);padding:80px 40px;text-align:center;}
+    .page-hero .badge{display:inline-block;background:rgba(242,183,5,0.25);color:#f2b705;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:16px;letter-spacing:0.5px;}
+    .page-hero h1{font-family:'Playfair Display',serif;font-size:46px;color:white;margin-bottom:14px;}
+    .page-hero p{color:rgba(255,255,255,0.82);font-size:17px;max-width:600px;margin:auto;}
+    .pg{max-width:1150px;margin:0 auto;padding:60px 40px;}
+    .sec-hdr{text-align:center;margin-bottom:46px;}
+    .sec-hdr h2{font-family:'Playfair Display',serif;font-size:36px;color:#0d2137;}
+    .sec-hdr h2 span{color:#4da3d9;}
+    .sec-hdr::after{content:"";display:block;width:60px;height:4px;background:#f2b705;margin:14px auto 0;border-radius:4px;}
+    .main-footer{background:#0d2137;color:white;padding-top:50px;}
+    .footer-container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;max-width:1100px;margin:auto;padding:0 40px 50px;}
+    .footer-section h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:18px;}
+    .footer-section h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#f2b705;margin-bottom:18px;}
+    .footer-section p,.footer-section a{color:rgba(255,255,255,0.6);font-size:14px;line-height:2;display:block;text-decoration:none;}
+    .footer-section a:hover{color:#f2b705;}
+    .footer-bottom{text-align:center;padding:18px;border-top:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:13px;}
+    @media(max-width:900px){header{padding:14px 20px;flex-wrap:wrap;height:auto;gap:10px;}nav{flex-wrap:wrap;justify-content:center;}.footer-container{grid-template-columns:1fr;}}
+
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;background:white;border-radius:28px;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,0.12);margin-bottom:60px;}
+    .contact-img{position:relative;}
+    .contact-img img{width:100%;height:100%;min-height:500px;object-fit:cover;display:block;}
+    .contact-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,33,55,0.7) 0%,transparent 50%);}
+    .contact-details{padding:56px 50px;display:flex;flex-direction:column;justify-content:center;gap:24px;}
+    .contact-details .tag{display:inline-block;background:rgba(77,163,217,0.12);color:#1a6fa8;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;width:fit-content;}
+    .contact-details h2{font-family:'Playfair Display',serif;font-size:30px;color:#0d2137;line-height:1.3;}
+    .contact-detail-item{display:flex;align-items:flex-start;gap:16px;padding:18px;background:#f8fbff;border-radius:14px;border-left:4px solid #4da3d9;}
+    .contact-detail-item .ci{font-size:28px;flex-shrink:0;}
+    .contact-detail-item h4{font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:#4da3d9;font-weight:700;margin-bottom:4px;}
+    .contact-detail-item p{font-size:14.5px;color:#444;line-height:1.7;}
+    .contact-detail-item a{color:#444;text-decoration:none;}
+    .contact-detail-item a:hover{color:#1a6fa8;}
+    .social-row{display:flex;gap:12px;margin-top:8px;}
+    .social-btn{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0d2137,#1a6fa8);display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;transition:all 0.25s;}
+    .social-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(26,111,168,0.4);}
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr;}.contact-img img{min-height:250px;}}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <a href="/" class="brand-link">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+      <span class="brand-name">Children of the World (India) Trust</span>
+    </a>
+  </div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/activities">Activities</a>
+    <a href="/thanks">Special Thanks</a>
+    <a href="/events">Events</a>
+    <a href="/contact">Contact</a>
+    <a href="/admin-login">Admin</a>
+    <a href="/feedback">💬 Feedback</a>
+    {% if session.get('user') %}
+      <a href="/user-logout" style="background:rgba(255,255,255,0.15);border-radius:8px;">👤 {{ session.user }}</a>
+    {% else %}
+      <a href="/user-login">User Login</a>
+    {% endif %}
+    <a href="/donate" class="donate-nav">Donate ❤️</a>
+  </nav>
+</header>
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<div class="page-hero">
+  <div class="badge">Get In Touch</div>
+  <h1>Reach Us</h1>
+  <p>We'd love to hear from you — for donations, volunteering, partnerships or inquiries.</p>
+</div>
+<div class="pg">
+  <div class="contact-grid">
+    <div class="contact-img">
+      <img src="{{ url_for('static', filename='assets/ngo.jpg') }}" alt="NGO Building">
+      <div class="contact-img-overlay"></div>
+    </div>
+    <div class="contact-details">
+      <span class="tag">Our Office</span>
+      <h2>Children of the World (India) Trust</h2>
+      <div class="contact-detail-item">
+        <span class="ci">📍</span>
+        <div>
+          <h4>Address</h4>
+          <p>Vishwabalak Kendra, Plot No. 9 & 10,<br>Sector – 12, Phase II, Nerul (West),<br>Navi Mumbai – 400706</p>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <span class="ci">📞</span>
+        <div>
+          <h4>Phone</h4>
+          <p><a href="tel:9004691095">9004691095</a></p>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <span class="ci">✉️</span>
+        <div>
+          <h4>Email</h4>
+          <p><a href="/cdn-cgi/l/email-protection#2546524c510b534c564d5244474449444e654248444c490b464a48"><span class="__cf_email__" data-cfemail="ec8f9b8598c29a859f849b8d8e8d808d87ac8b818d8580c28f8381">[email&#160;protected]</span></a></p>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <span class="ci">🕐</span>
+        <div>
+          <h4>Office Hours</h4>
+          <p>Monday – Saturday: 9:00 AM – 6:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn">🌐</a>
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Children of the World (India) Trust</h3>
+      <p>Vishwabalak Kendra,<br>Sector 12, Nerul (West),<br>Navi Mumbai – 400706</p>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p><strong style="color:white;">Tel:</strong> 9004691095</p>
+      <p><strong style="color:white;">Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d3e2a3429732b342e352a3c3f3c313c361d3a303c3431733e3230">[email&#160;protected]</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="/"

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Children of the World (India) Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;min-height:100vh;background:linear-gradient(135deg,#0d2137 0%,#1a6fa8 55%,#4da3d9 100%);display:flex;align-items:center;justify-content:center;padding:20px;}
+    .card{background:white;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,0.3);width:100%;max-width:420px;overflow:hidden;animation:fadeUp 0.5s ease;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .card-top{background:linear-gradient(135deg,#0d2137,#1a6fa8);padding:34px 40px 26px;text-align:center;}
+    .card-top img{width:60px;height:60px;object-fit:contain;background:white;border-radius:14px;padding:8px;margin-bottom:12px;}
+    .card-top h2{color:white;font-family:'Playfair Display',serif;font-size:22px;margin-bottom:4px;}
+    .card-top p{color:rgba(255,255,255,0.65);font-size:13px;}
+    .card-body{padding:32px 40px 28px;}
+    .alert{padding:12px 16px;border-radius:10px;font-size:13.5px;font-weight:500;margin-bottom:18px;}
+    .alert-error{background:#fff0f0;border-left:4px solid #e74c3c;color:#c0392b;}
+    .alert-info{background:#e8f4ff;border-left:4px solid #4da3d9;color:#1a6fa8;}
+    .fg{margin-bottom:18px;}
+    .fg label{display:block;font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+    .fg input{width:100%;padding:12px 14px;border:1.5px solid #e0e8f0;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:#333;background:#fafcff;transition:all 0.2s;}
+    .fg input:focus{outline:none;border-color:#4da3d9;background:white;box-shadow:0 0 0 4px rgba(77,163,217,0.1);}
+    .submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,#0d2137,#1a6fa8);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.3s;}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,111,168,0.4);}
+    .card-foot{text-align:center;padding:16px 40px 24px;font-size:13px;color:#888;border-top:1px solid #f0f0f0;}
+    .card-foot a{color:#1a6fa8;font-weight:600;text-decoration:none;}
+    .card-foot a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-top">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+    <h2>Welcome Back</h2>
+    <p>Login to submit your feedback</p>
+  </div>
+  <div class="card-body">
+    {% if error %}
+    <div class="alert alert-error">⚠️ {{ error }}</div>
+    {% endif %}
+    {% if message %}
+    <div class="alert alert-info">ℹ️ {{ message }}</div>
+    {% endif %}
+    <form method="POST">
+      <div class="fg">
+        <label>Username or Email</label>
+        <input name="username" placeholder="Enter username or email" required autofocus>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <input name="password" type="password" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="submit-btn">Login →</button>
+    </form>
+  </div>
+  <div class="card-foot">
+    New here? <a href="/register">Create an account</a> &nbsp;|&nbsp; <a href="/">← Home</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | Children of the World Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d2137 0%, #1a6fa8 55%, #4da3d9 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Sans', sans-serif; padding: 20px;
+    }
+    .login-card {
+      background: white; border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+      width: 100%; max-width: 420px; overflow: hidden;
+      animation: fadeUp 0.5s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card-top {
+      background: linear-gradient(135deg, #0d2137, #1a6fa8);
+      padding: 36px 40px 28px; text-align: center;
+    }
+    .card-top img {
+      width: 70px; height: 70px; object-fit: contain;
+      background: white; border-radius: 16px; padding: 8px; margin-bottom: 14px;
+    }
+    .card-top h2 { color: white; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .card-top p  { color: rgba(255,255,255,0.65); font-size: 13px; }
+    .card-body   { padding: 32px 40px 28px; }
+    .error-box {
+      background: #fff0f0; border: 1px solid #ffc0c0;
+      border-left: 4px solid #e74c3c; border-radius: 10px;
+      padding: 12px 16px; color: #c0392b;
+      font-size: 13.5px; font-weight: 500; margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 700; color: #555;
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 7px;
+    }
+    .form-group input {
+      width: 100%; padding: 13px 16px; border: 1.5px solid #dde6f0;
+      border-radius: 10px; font-size: 15px; font-family: 'DM Sans', sans-serif;
+      color: #333; background: #f8fbff; transition: all 0.2s;
+    }
+    .form-group input:focus {
+      outline: none; border-color: #4da3d9; background: white;
+      box-shadow: 0 0 0 4px rgba(77,163,217,0.12);
+    }
+    .login-btn {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, #0d2137, #1a6fa8);
+      color: white; border: none; border-radius: 12px;
+      font-size: 16px; font-weight: 700; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: all 0.3s; margin-top: 4px;
+    }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26,111,168,0.4); }
+    .card-footer {
+      text-align: center; padding: 16px 40px 24px;
+      font-size: 13px; color: #999; border-top: 1px solid #f0f0f0;
+    }
+    .card-footer a { color: #1a6fa8; text-decoration: none; font-weight: 600; }
+    .card-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+
+  <div class="card-top">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+    <h2>Admin Login</h2>
+    <p>Children of the World (India) Trust</p>
+  </div>
+
+  <div class="card-body">
+
+    {% if error %}
+    <div class="error-box">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/admin-login">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="login-btn">Login to Dashboard →</button>
+    </form>
+
+  </div>
+
+  <div class="card-footer">
+    🔒 Authorized access only &nbsp;|&nbsp; <a href="/">← Back to site</a>
+  </div>
+
+</div>
+
+</body>
+</html>

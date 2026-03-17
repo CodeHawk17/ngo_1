@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Activities | Children of the World (India) Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    :root{--sky:#4da3d9;--gold:#f2b705;--dark:#0d2137;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:#f0f8ff;color:#222;}
+    header{background:linear-gradient(135deg,#0d2137,#1a6fa8,#4da3d9);padding:0 60px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 4px 30px rgba(0,0,0,0.25);height:80px;}
+    .brand-link{display:flex;align-items:center;gap:14px;text-decoration:none;}
+    .brand-link img{width:52px;height:52px;object-fit:contain;background:white;border-radius:12px;padding:6px;}
+    .brand-name{font-family:'Playfair Display',serif;font-size:18px;color:white;line-height:1.3;max-width:220px;}
+    nav{display:flex;align-items:center;gap:4px;}
+    nav a{color:rgba(255,255,255,0.85);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;transition:all 0.2s;}
+    nav a:hover{background:rgba(255,255,255,0.15);color:white;}
+    nav a.donate-nav{background:#f2b705;color:#0d2137;font-weight:700;border-radius:20px;}
+    .back-btn{margin:18px 50px;padding:9px 20px;border:none;border-radius:8px;background:#4da3d9;color:white;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;}
+    .page-hero{background:linear-gradient(135deg,#0d2137,#1a6fa8,#4da3d9);padding:80px 40px;text-align:center;}
+    .page-hero h1{font-family:'Playfair Display',serif;font-size:48px;color:white;margin-bottom:14px;}
+    .page-hero p{color:rgba(255,255,255,0.85);font-size:17px;max-width:580px;margin:auto;}
+    .pg{max-width:1150px;margin:0 auto;padding:60px 40px;}
+
+    .act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px;}
+    .act-box{background:white;border-radius:20px;padding:36px 24px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.08);transition:all 0.35s;text-decoration:none;color:#222;border-bottom:4px solid transparent;display:block;}
+    .act-box:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(0,0,0,0.14);border-bottom-color:#4da3d9;background:linear-gradient(135deg,#0d2137,#1a6fa8);}
+    .act-box:hover .act-title{color:white;}
+    .act-box:hover .act-desc{color:rgba(255,255,255,0.75);}
+    .act-icon{font-size:48px;margin-bottom:16px;display:block;}
+    .act-title{font-family:'Playfair Display',serif;font-size:18px;color:#0d2137;margin-bottom:8px;transition:0.3s;}
+    .act-desc{font-size:13px;color:#888;transition:0.3s;}
+
+    .section-hdr{text-align:center;margin-bottom:40px;}
+    .section-hdr h2{font-family:'Playfair Display',serif;font-size:36px;color:#0d2137;}
+    .section-hdr h2 span{color:#4da3d9;}
+    .section-hdr::after{content:"";display:block;width:60px;height:4px;background:#f2b705;margin:14px auto 0;border-radius:4px;}
+
+    .timetable-wrap{background:white;border-radius:22px;overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,0.09);margin-bottom:60px;}
+    table{width:100%;border-collapse:collapse;}
+    thead tr{background:linear-gradient(135deg,#0d2137,#1a6fa8);}
+    th{padding:18px 20px;color:white;font-size:14px;text-align:left;font-weight:600;}
+    td{padding:16px 20px;border-bottom:1px solid #f0f0f0;font-size:14px;color:#444;}
+    tr:last-child td{border-bottom:none;}
+    tbody tr:hover td{background:#f0f8ff;}
+    tbody tr:nth-child(even) td{background:#fafcff;}
+
+    .main-footer{background:#0d2137;color:white;padding-top:50px;margin-top:0;}
+    .footer-container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;max-width:1100px;margin:auto;padding:0 40px 50px;}
+    .footer-section h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:18px;}
+    .footer-section h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#f2b705;margin-bottom:18px;}
+    .footer-section p,.footer-section a{color:rgba(255,255,255,0.6);font-size:14px;line-height:2;display:block;text-decoration:none;}
+    .footer-section a:hover{color:#f2b705;}
+    .footer-bottom{text-align:center;padding:18px;border-top:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:13px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="/" class="brand-link">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+      <span class="brand-name">Children of the World (India) Trust</span>
+    </a>
+  </div>
+  <nav>
+    <a href="/">Home</a><a href="/about">About</a><a href="/activities">Activities</a>
+    <a href="/thanks">Special Thanks</a><a href="/events">Events</a>
+    <a href="/contact">Contact</a>
+    <a href="/admin-login">Admin</a>
+    <a href="/feedback">💬 Feedback</a>
+    {% if session.get('user') %}
+      <a href="/user-logout" style="background:rgba(255,255,255,0.15);border-radius:8px;">👤 {{ session.user }}</a>
+    {% else %}
+      <a href="/user-login">User Login</a>
+    {% endif %}
+    <a href="/donate" class="donate-nav">Donate ❤️</a>
+  </nav>
+</header>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<div class="page-hero">
+  <h1>Our Activities</h1>
+  <p>Holistic programs for education, health, sports and creative development</p>
+</div>
+
+<div class="pg">
+
+  <div class="section-hdr"><h2>Explore <span>Our Programs</span></h2></div>
+
+  <div class="act-grid">
+    <a href="/study" class="act-box">
+      <span class="act-icon">📘</span>
+      <div class="act-title">Study Classes</div>
+      <div class="act-desc">Daily academic sessions for Std 1–7</div>
+    </a>
+    <a href="/special" class="act-box">
+      <span class="act-icon">⭐</span>
+      <div class="act-title">Special Classes</div>
+      <div class="act-desc">Board exam prep for Std 8–10</div>
+    </a>
+    <a href="/remedial" class="act-box">
+      <span class="act-icon">📖</span>
+      <div class="act-title">Remedial Classes</div>
+      <div class="act-desc">Personalized support for slow learners</div>
+    </a>
+    <a href="/nutrition" class="act-box">
+      <span class="act-icon">🥗</span>
+      <div class="act-title">Nutrition Program</div>
+      <div class="act-desc">Daily balanced meals for 250+ children</div>
+    </a>
+    <a href="/computer" class="act-box">
+      <span class="act-icon">💻</span>
+      <div class="act-title">Computer Classes</div>
+      <div class="act-desc">Digital literacy and practical skills</div>
+    </a>
+    <a href="/football" class="act-box">
+      <span class="act-icon">⚽</span>
+      <div class="act-title">Football Coaching</div>
+      <div class="act-desc">Fitness, teamwork and sportsmanship</div>
+    </a>
+    <a href="/yoga" class="act-box">
+      <span class="act-icon">🧘</span>
+      <div class="act-title">Yoga Classes</div>
+      <div class="act-desc">Mindfulness and physical wellness</div>
+    </a>
+    <a href="/sketching" class="act-box">
+      <span class="act-icon">🎨</span>
+      <div class="act-title">Sketching & Art</div>
+      <div class="act-desc">Creative expression and imagination</div>
+    </a>
+    <a href="/chess" class="act-box">
+      <span class="act-icon">♟️</span>
+      <div class="act-title">Chess Coaching</div>
+      <div class="act-desc">Strategic thinking and concentration</div>
+    </a>
+  </div>
+
+  <div class="section-hdr"><h2>Activity <span>Timetable</span></h2></div>
+
+  <div class="timetable-wrap">
+    <table>
+      <thead>
+        <tr><th>Activity</th><th>Time</th><th>Standard</th><th>Students</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>📘 Study Classes</td><td>9:00 AM – 11:00 AM</td><td>1st – 6th</td><td>104</td></tr>
+        <tr><td>📘 Study Classes</td><td>1:30 PM – 3:30 PM</td><td>4th – 7th</td><td>103</td></tr>
+        <tr><td>⭐ Special Classes</td><td>1:30 PM – 6:00 PM</td><td>8th – 10th</td><td>80</td></tr>
+        <tr><td>📖 Remedial Classes</td><td>7:30 AM – 9:30 AM</td><td>3rd – 6th</td><td>12</td></tr>
+        <tr><td>📖 Remedial Classes</td><td>3:00 PM – 5:00 PM</td><td>4th – 6th</td><td>16</td></tr>
+        <tr><td>🥗 Nutrition Program</td><td>11:30 AM / 12:45 PM</td><td>1st – 10th</td><td>250</td></tr>
+        <tr><td>💻 Computer Classes</td><td>3:00 PM – 5:00 PM</td><td>4th – 6th</td><td>69</td></tr>
+        <tr><td>⚽ Football Coaching</td><td>6:30 PM – 8:30 PM</td><td>6th – 9th</td><td>30</td></tr>
+        <tr><td>🧘 Yoga Classes</td><td>10:30 AM – 11:30 AM</td><td>4th – 6th</td><td>30</td></tr>
+        <tr><td>🎨 Sketching</td><td>Sunday 3:00 PM – 5:00 PM</td><td>1st – 6th</td><td>20</td></tr>
+        <tr><td>♟️ Chess Coaching</td><td>Sunday</td><td>1st – 12th</td><td>192</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Children of the World (India) Trust</h3>
+      <p>Vishwabalak Kendra,<br>Sector 12, Nerul (West),<br>Navi Mumbai – 400706</p>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p><strong style="color:white;">Tel:</strong> 9004691095</p>
+      <p><strong style="color:white;">Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="caa9bda3bee4bca3b9a2bdaba8aba6aba18aada7aba3a6e4a9a5a7">[email&#160;protected]</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="/">Home</a><a href="/about">About</a><a href="/activities">Activities</a><a href="/donate">Donate</a><a href="/contact">Contact</a>
+    </div>
+  </div>

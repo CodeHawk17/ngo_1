@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Thanks | Children of the World (India) Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+
+    :root{--sky:#4da3d9;--gold:#f2b705;--dark:#0d2137;--blue:#1a6fa8;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:#f0f8ff;color:#222;}
+    header{background:linear-gradient(135deg,#0d2137,#1a6fa8,#4da3d9);padding:0 60px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 4px 30px rgba(0,0,0,0.25);height:80px;}
+    .brand-link{display:flex;align-items:center;gap:14px;text-decoration:none;}
+    .brand-link img{width:52px;height:52px;object-fit:contain;background:white;border-radius:12px;padding:6px;}
+    .brand-name{font-family:'Playfair Display',serif;font-size:18px;color:white;line-height:1.3;max-width:220px;}
+    nav{display:flex;align-items:center;gap:4px;}
+    nav a{color:rgba(255,255,255,0.85);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;transition:all 0.2s;}
+    nav a:hover{background:rgba(255,255,255,0.15);color:white;}
+    nav a.donate-nav{background:#f2b705;color:#0d2137;font-weight:700;border-radius:20px;padding:8px 18px;}
+    nav a.donate-nav:hover{background:#ffc825;}
+    .back-btn{margin:16px 50px;padding:9px 20px;border:none;border-radius:8px;background:#4da3d9;color:white;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;transition:0.2s;}
+    .back-btn:hover{background:#1a6fa8;}
+    .page-hero{background:linear-gradient(135deg,#0d2137,#1a6fa8,#4da3d9);padding:80px 40px;text-align:center;}
+    .page-hero .badge{display:inline-block;background:rgba(242,183,5,0.25);color:#f2b705;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:16px;letter-spacing:0.5px;}
+    .page-hero h1{font-family:'Playfair Display',serif;font-size:46px;color:white;margin-bottom:14px;}
+    .page-hero p{color:rgba(255,255,255,0.82);font-size:17px;max-width:600px;margin:auto;}
+    .pg{max-width:1150px;margin:0 auto;padding:60px 40px;}
+    .sec-hdr{text-align:center;margin-bottom:46px;}
+    .sec-hdr h2{font-family:'Playfair Display',serif;font-size:36px;color:#0d2137;}
+    .sec-hdr h2 span{color:#4da3d9;}
+    .sec-hdr::after{content:"";display:block;width:60px;height:4px;background:#f2b705;margin:14px auto 0;border-radius:4px;}
+    .main-footer{background:#0d2137;color:white;padding-top:50px;}
+    .footer-container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;max-width:1100px;margin:auto;padding:0 40px 50px;}
+    .footer-section h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:18px;}
+    .footer-section h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#f2b705;margin-bottom:18px;}
+    .footer-section p,.footer-section a{color:rgba(255,255,255,0.6);font-size:14px;line-height:2;display:block;text-decoration:none;}
+    .footer-section a:hover{color:#f2b705;}
+    .footer-bottom{text-align:center;padding:18px;border-top:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:13px;}
+    @media(max-width:900px){header{padding:14px 20px;flex-wrap:wrap;height:auto;gap:10px;}nav{flex-wrap:wrap;justify-content:center;}.footer-container{grid-template-columns:1fr;}}
+
+
+    .thanks-intro{text-align:center;max-width:680px;margin:0 auto 60px;color:#555;font-size:16px;line-height:1.8;}
+    .thanks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-bottom:60px;}
+    .thanks-card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.09);transition:all 0.35s;text-align:center;}
+    .thanks-card:hover{transform:translateY(-10px);box-shadow:0 22px 55px rgba(0,0,0,0.14);}
+    .thanks-card-top{background:linear-gradient(135deg,#0d2137,#1a6fa8);padding:32px 24px 20px;position:relative;}
+    .thanks-card-top img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.3);}
+    .thanks-card-body{padding:20px 24px 28px;}
+    .thanks-card-body h3{font-family:'Playfair Display',serif;font-size:18px;color:#0d2137;margin-bottom:6px;}
+    .thanks-role{color:#4da3d9;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;}
+    .thanks-desc{font-size:14px;color:#666;line-height:1.7;}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <a href="/" class="brand-link">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+      <span class="brand-name">Children of the World (India) Trust</span>
+    </a>
+  </div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/activities">Activities</a>
+    <a href="/thanks">Special Thanks</a>
+    <a href="/events">Events</a>
+    <a href="/contact">Contact</a>
+    <a href="/admin-login">Admin</a>
+    <a href="/feedback">💬 Feedback</a>
+    {% if session.get('user') %}
+      <a href="/user-logout" style="background:rgba(255,255,255,0.15);border-radius:8px;">👤 {{ session.user }}</a>
+    {% else %}
+      <a href="/user-login">User Login</a>
+    {% endif %}
+    <a href="/donate" class="donate-nav">Donate ❤️</a>
+  </nav>
+</header>
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<div class="page-hero">
+  <div class="badge">Gratitude</div>
+  <h1>Special Thanks</h1>
+  <p>We sincerely thank everyone who has contributed their time, guidance, and support</p>
+</div>
+<div class="pg">
+  <p class="thanks-intro">
+    Behind every child's smile is a network of dedicated individuals who believed in our mission.
+    We express our heartfelt gratitude to the following people for making a real difference.
+  </p>
+  <div class="thanks-grid">
+    
+    <div class="thanks-card">
+      <div class="thanks-card-top">
+        <img src="{{ url_for('static', filename='assets/person1.jpg') }}" alt="Mr. John Doe">
+      </div>
+      <div class="thanks-card-body">
+        <h3>Mr. John Doe</h3>
+        <div class="thanks-role">Project Guide</div>
+        <p class="thanks-desc">Provided strategic direction and valuable guidance throughout the development of this project.</p>
+      </div>
+    </div>
+    <div class="thanks-card">
+      <div class="thanks-card-top">
+        <img src="{{ url_for('static', filename='assets/person2.jpg') }}" alt="Ms. Jane Smith">
+      </div>
+      <div class="thanks-card-body">
+        <h3>Ms. Jane Smith</h3>
+        <div class="thanks-role">Technical Mentor</div>
+        <p class="thanks-desc">Supported technical architecture planning and backend implementation guidance.</p>
+      </div>
+    </div>
+    <div class="thanks-card">
+      <div class="thanks-card-top">
+        <img src="{{ url_for('static', filename='assets/person3.jpg') }}" alt="Dr. Rahul Sharma">
+      </div>
+      <div class="thanks-card-body">
+        <h3>Dr. Rahul Sharma</h3>
+        <div class="thanks-role">Academic Advisor</div>
+        <p class="thanks-desc">Offered educational insights and helped shape the academic modules of the project.</p>
+      </div>
+    </div>
+    <div class="thanks-card">
+      <div class="thanks-card-top">
+        <img src="{{ url_for('static', filename='assets/person4.jpg') }}" alt="Mrs. Anita Desai">
+      </div>
+      <div class="thanks-card-body">
+        <h3>Mrs. Anita Desai</h3>
+        <div class="thanks-role">Program Coordinator</div>
+        <p class="thanks-desc">Assisted in planning, organizing, and executing NGO activities efficiently.</p>
+      </div>
+    </div>
+    <div class="thanks-card">
+      <div class="thanks-card-top">
+        <img src="{{ url_for('static', filename='assets/person5.jpg') }}" alt="Mr. Vikram Mehta">
+      </div>
+      <div class="thanks-card-body">
+        <h3>Mr. Vikram Mehta</h3>
+        <div class="thanks-role">Community Supporter</div>
+        <p class="thanks-desc">Contributed resources and community outreach support for successful implementation.</p>
+      </div>
+    </div>
+    <div class="thanks-card">
+      <div class="thanks-card-top">
+        <img src="{{ url_for('static', filename='assets/person6.jpg') }}" alt="Ms. Priya Nair">
+      </div>
+      <div class="thanks-card-body">
+        <h3>Ms. Priya Nair</h3>
+        <div class="thanks-role">Volunteer Leader</div>
+        <p class="thanks-desc">Led volunteer teams and supported coordination during various events and programs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Children of the World (India) Trust</h3>
+      <p>Vishwabalak Kendra,<br>Sector 12, Nerul (West),<br>Navi Mumbai – 400706</p>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p><strong style="color:white;">Tel:</strong> 9004691095</p>
+      <p><strong style="color:white;">Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3457435d401a425d475c4355565558555f745359555d581a575b59">[email&#160;protected]</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="/">Home</a><a href="/about">About</a><a href="/activities">Activities</a><a href="/donate">Donate</a><a href="/contact">Contact</a>
+    </div>
+  </div>

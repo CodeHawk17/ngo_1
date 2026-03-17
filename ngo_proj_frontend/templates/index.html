@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Children of the World (India) Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    :root {
+      --blue: #1a6fa8;
+      --sky: #4da3d9;
+      --gold: #f2b705;
+      --dark: #0d2137;
+      --light: #f0f8ff;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0d2137 0%, #1a6fa8 60%, #4da3d9 100%);
+      padding: 0 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.25);
+      height: 80px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-link img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: white;
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: white;
+      line-height: 1.3;
+      max-width: 220px;
+    }
+
+    nav { display: flex; align-items: center; gap: 6px; }
+
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+    nav a.donate-nav {
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 700;
+      border-radius: 20px;
+    }
+
+    nav a.donate-nav:hover { background: #ffc825; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background:
+        linear-gradient(160deg, rgba(13,33,55,0.92) 0%, rgba(26,111,168,0.85) 50%, rgba(77,163,217,0.75) 100%),
+        url("{{ url_for('static', filename='assets/children1.jpg') }}") center/cover no-repeat;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px;
+      position: relative;
+    }
+
+    .hero-content { max-width: 750px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 54px;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(242,183,5,0.4);
+    }
+
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(242,183,5,0.5); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .stat {
+      flex: 1;
+      max-width: 220px;
+      padding: 28px 20px;
+      text-align: center;
+      border-right: 1px solid #f0f0f0;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: var(--sky);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .page-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    /* ── INTRO SECTION ── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+
+    .intro-grid img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+      object-fit: cover;
+      height: 400px;
+    }
+
+    .intro-text .tag {
+      display: inline-block;
+      background: rgba(77,163,217,0.12);
+      color: var(--sky);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .intro-text .accent-line {
+      width: 50px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .intro-text p {
+      color: #555;
+      font-size: 15.5px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    /* ── WHAT WE DO ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header .tag {
+      display: inline-block;
+      background: rgba(77,163,217,0.12);
+      color: var(--sky);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: var(--dark);
+    }
+
+    .section-header h2 span { color: var(--sky); }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 100px;
+    }
+
+    .what-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+      transition: all 0.35s ease;
+      border-bottom: 4px solid transparent;
+    }
+
+    .what-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+      border-bottom-color: var(--sky);
+    }
+
+    .what-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .what-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .what-card p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    /* ── IMPACT ── */
+    .impact-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 100px;
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    }
+
+    .impact-section img {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      object-fit: cover;
+    }
+
+    .impact-content {
+      padding: 50px 50px 50px 10px;
+    }
+
+    .impact-content .tag {
+      display: inline-block;
+      background: rgba(242,183,5,0.15);
+      color: #c49200;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .impact-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--dark);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .impact-content p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .impact-list { list-style: none; }
+
+    .impact-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 15px;
+      color: #444;
+    }
+
+    .impact-list li:last-child { border-bottom: none; }
+
+    .impact-list li::before {
+      content: "✓";
+      background: var(--sky);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--blue) 50%, var(--sky) 100%);
+      border-radius: 28px;
+      padding: 70px 60px;
+      text-align: center;
+      margin-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: "";
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .cta-section::after {
+      content: "";
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.82);
+      font-size: 16px;
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* ── OFFICIAL NOTE ── */
+    .official-note {
+      background: var(--gold);
+      padding: 40px 60px;
+    }
+
+    .official-note p {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.7;
+      max-width: 900px;
+      margin: auto;
+      color: #1a1a1a;
+    }
+
+    /* ── FOOTER ── */
+    .main-footer {
+      background: var(--dark);
+      color: white;
+      padding-top: 60px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 40px 50px;
+    }
+
+    .footer-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .footer-section h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-section p {
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 6px;
+    }
+
+    .footer-section a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-section a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.45);
+      font-size: 13px;
+    }
+
+    /* ── BACK BTN ── */
+    .back-btn {
+      margin: 16px 40px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--sky);
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .back-btn:hover { background: var(--blue); }
+
+    @media (max-width: 900px) {
+      .intro-grid, .impact-section { grid-template-columns: 1fr; }
+      .what-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 36px; }
+      header { padding: 0 20px; }
+      .footer-container { grid-template-columns: 1fr; }
+      .stats-bar { flex-wrap: wrap; }
+    }
+  
+    .user-dropdown { position:relative; display:inline-block; }
+    .user-chip { background:rgba(255,255,255,0.15); color:white; border:none; padding:8px 14px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:0.2s; }
+    .user-chip:hover { background:rgba(255,255,255,0.25); }
+    .dropdown-menu { display:none; position:absolute; top:calc(100% + 10px); right:0; background:white; border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,0.18); min-width:180px; overflow:hidden; z-index:9999; animation:dropIn 0.2s ease; }
+    @keyframes dropIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+    .dropdown-menu a { display:block; padding:12px 18px; color:#333; text-decoration:none; font-size:14px; font-weight:500; transition:background 0.15s; border-bottom:1px solid #f5f5f5; }
+    .dropdown-menu a:last-child { border-bottom:none; }
+    .dropdown-menu a:hover { background:#f0f8ff; color:#1a6fa8; }
+    .dropdown-menu a.logout-link:hover { background:#fff0f0; color:#e74c3c; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <a href="/" class="brand-link">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+      <span class="brand-name">Children of the World (India) Trust</span>
+    </a>
+  </div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/activities">Activities</a>
+    <a href="/thanks">Special Thanks</a>
+    <a href="/events">Events</a>
+    <a href="/contact">Contact</a>
+    <a href="/admin-login">Admin</a>
+    <a href="/feedback">💬 Feedback</a>
+    {% if session.get('user') %}
+      <div class="user-dropdown">
+        <button class="user-chip" onclick="toggleDropdown()">👤 {{ session.user }} ▾</button>
+        <div class="dropdown-menu" id="userDropdown">
+          <a href="/feedback">💬 My Feedback</a>
+          <a href="/user-logout" class="logout-link">🚪 Logout</a>
+        </div>
+      </div>
+    {% else %}
+      <a href="/user-login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+    <a href="/donate" class="donate-nav">Donate ❤️</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Est. 1982 · Navi Mumbai</div>
+    <h1>Educating.<br>Empowering.<br>Transforming Lives.</h1>
+    <p>Supporting underprivileged children through education, care, nutrition, and holistic development across India.</p>
+    <div class="hero-btns">
+      <a href="/donate" class="btn-gold">Donate Now ❤️</a>
+      <a href="/about" class="btn-outline">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-number">250+</div>
+    <div class="stat-label">Children Supported</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">40+</div>
+    <div class="stat-label">Years of Service</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">10+</div>
+    <div class="stat-label">Activity Programs</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Transparent</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-container">
+
+  <!-- INTRO -->
+  <div class="intro-grid">
+    <img src="{{ url_for('static', filename='assets/children1.jpg') }}" alt="Children Education">
+    <div class="intro-text">
+      <span class="tag">Who We Are</span>
+      <h2>Welcome to Children of the World Trust</h2>
+      <div class="accent-line"></div>
+      <p>Children of the World (India) Trust is a non-profit organization dedicated to improving the lives of underprivileged children. We believe education is the most powerful tool to bring long-lasting change in society.</p>
+      <p>Through structured academic support, extracurricular activities, health programs, and emotional guidance, we help children discover their true potential.</p>
+    </div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <div class="section-header">
+    <div class="tag">Our Programs</div>
+    <h2>What <span>We Do</span></h2>
+  </div>
+
+  <div class="what-grid">
+    <div class="what-card">
+      <span class="what-icon">📘</span>
+      <h4>Education Support</h4>
+      <p>Academic classes, remedial sessions, and special coaching to strengthen foundational learning.</p>
+    </div>
+    <div class="what-card">
+      <span class="what-icon">🥗</span>
+      <h4>Nutrition & Health</h4>
+      <p>Regular nutrition programs and health awareness to ensure physical well-being of children.</p>
+    </div>
+    <div class="what-card">
+      <span class="what-icon">⚽</span>
+      <h4>Sports & Activities</h4>
+      <p>Football, yoga, chess, sketching, and creative activities for overall personality development.</p>
+    </div>
+    <div class="what-card">
+      <span class="what-icon">🤝</span>
+      <h4>Value Education</h4>
+      <p>Emotional support, discipline, teamwork, and moral values to build responsible citizens.</p>
+    </div>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="impact-section">
+    <img src="{{ url_for('static', filename='assets/education.jpg') }}" alt="NGO Impact">
+    <div class="impact-content">
+      <span class="tag">Our Impact</span>
+      <h2>Making a Real Difference</h2>
+      <p>Over the years, the trust has positively impacted the lives of hundreds of children by providing consistent educational support and a safe learning environment.</p>
+      <ul class="impact-list">
+        <li>250+ children supported annually</li>
+        <li>Multiple academic & activity programs</li>
+        <li>Dedicated teachers & volunteers</li>
+        <li>Community-driven development</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Join Us in Making a Difference</h2>
+    <p>Your support — whether through donations, volunteering, or knowledge sharing — can help shape a brighter future for children in need.</p>
+    <div class="hero-btns">
+      <a href="/donate" class="btn-gold">Make a Donation ❤️</a>
+      <a href="/contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- OFFICIAL NOTE -->
+<section class="official-note">
+  <p>
+    <strong>Children of the World (India) Trust (CWIT)</strong> is a public charitable trust registered in 1982 under the Maharashtra Public Trusts Act. CWIT focuses on abandoned and underprivileged children regardless of religion, region, caste or creed.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>Children of the World (India) Trust</h3>
+      <p>Vishwabalak Kendra,<br>Sector 12, Nerul (West),<br>Navi Mumbai – 400706</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p><strong style="color:white;">Tel:</strong> 9004691095</p>
+      <p><strong style="color:white;">Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7f1c08160b5109160c17081e1d1e131e143f18121e1613511c1012">[email&#160;protected]</a></p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/activities">Activities</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </div>
+
+  </div>
+  <div c

@@ -1,0 +1,114 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+
+<style>
+  .form-card { background:white; border-radius:20px; padding:40px; box-shadow:0 8px 30px rgba(0,0,0,0.09); max-width:700px; }
+  .form-card h2 { font-size:24px; color:#0d2137; margin-bottom:6px; }
+  .form-card .subtitle { color:#888; font-size:14px; margin-bottom:28px; padding-bottom:20px; border-bottom:2px solid #f0f0f0; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .fg { margin-bottom:18px; }
+  .fg label { display:block; font-size:12px; font-weight:700; color:#555; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:7px; }
+  .fg label span.req { color:#e74c3c; margin-left:3px; }
+  .fg input, .fg select {
+    width:100%; padding:12px 14px; border:1.5px solid #e0e8f0; border-radius:10px;
+    font-size:14px; font-family:inherit; color:#333; background:#fafcff; transition:all 0.2s;
+  }
+  .fg input:focus, .fg select:focus { outline:none; border-color:#4da3d9; background:white; box-shadow:0 0 0 4px rgba(77,163,217,0.1); }
+  .fg input.error, .fg select.error { border-color:#e74c3c; background:#fff8f8; }
+  .fg .err-msg { color:#e74c3c; font-size:12px; margin-top:5px; display:none; }
+  .fg input.error ~ .err-msg, .fg select.error ~ .err-msg { display:block; }
+  .btn-row { display:flex; gap:12px; margin-top:10px; }
+  .btn-save { padding:13px 32px; background:linear-gradient(135deg,#0d2137,#1a6fa8); color:white; border:none; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.3s; }
+  .btn-save:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(26,111,168,0.35); }
+  .btn-back { padding:13px 24px; background:#f0f4f8; color:#555; border:none; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; text-decoration:none; display:inline-flex; align-items:center; transition:0.2s; }
+  .btn-back:hover { background:#e0e8f0; }
+  .success-banner { background:#e8f8f0; border:1px solid #a8e6c3; border-left:4px solid #27ae60; border-radius:10px; padding:12px 18px; color:#1e8449; font-size:14px; font-weight:600; margin-bottom:20px; }
+</style>
+
+<div class="form-card">
+  <h2>➕ Add New Teacher</h2>
+  <p class="subtitle">Fill in the teacher details below. Fields marked <span style="color:#e74c3c">*</span> are required.</p>
+
+  {% if success %}
+  <div class="success-banner">✅ Teacher "{{ success }}" added successfully!</div>
+  {% endif %}
+
+  <form method="POST" id="teacherForm" novalidate>
+
+    <div class="form-row">
+      <div class="fg">
+        <label>Full Name <span class="req">*</span></label>
+        <input name="name" id="tname" placeholder="e.g. Priya Sharma" required>
+        <div class="err-msg">Please enter the teacher's full name.</div>
+      </div>
+      <div class="fg">
+        <label>Qualification <span class="req">*</span></label>
+        <input name="qualification" id="qual" placeholder="e.g. B.Ed, M.Sc" required>
+        <div class="err-msg">Please enter qualification.</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="fg">
+        <label>Subject <span class="req">*</span></label>
+        <input name="subject" id="subject" placeholder="e.g. Mathematics" required>
+        <div class="err-msg">Please enter the subject taught.</div>
+      </div>
+      <div class="fg">
+        <label>Contact Number</label>
+        <input name="contact" id="tcontact" placeholder="e.g. 9876543210" maxlength="10">
+        <div class="err-msg">Enter a valid 10-digit mobile number.</div>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>Email Address</label>
+      <input name="email" id="temail" type="email" placeholder="e.g. teacher@email.com">
+      <div class="err-msg">Please enter a valid email address.</div>
+    </div>
+
+    <div class="btn-row">
+      <a href="/admin/teachers" class="btn-back">← Back</a>
+      <button type="submit" class="btn-save">💾 Save Teacher</button>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('teacherForm').addEventListener('submit', function(e) {
+  let valid = true;
+
+  const name = document.getElementById('tname');
+  if (!name.value.trim() || name.value.trim().length < 2) {
+    name.classList.add('error'); valid = false;
+  } else { name.classList.remove('error'); }
+
+  const qual = document.getElementById('qual');
+  if (!qual.value.trim()) {
+    qual.classList.add('error'); valid = false;
+  } else { qual.classList.remove('error'); }
+
+  const subject = document.getElementById('subject');
+  if (!subject.value.trim()) {
+    subject.classList.add('error'); valid = false;
+  } else { subject.classList.remove('error'); }
+
+  const contact = document.getElementById('tcontact');
+  if (contact.value && !/^\d{10}$/.test(contact.value)) {
+    contact.classList.add('error'); valid = false;
+  } else { contact.classList.remove('error'); }
+
+  const email = document.getElementById('temail');
+  if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+    email.classList.add('error'); valid = false;
+  } else { email.classList.remove('error'); }
+
+  if (!valid) e.preventDefault();
+});
+
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', () => el.classList.remove('error'));
+});
+</script>
+
+{% endblock %}

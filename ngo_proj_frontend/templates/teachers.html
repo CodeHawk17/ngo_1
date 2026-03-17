@@ -1,0 +1,398 @@
+{% extends "admin_base.html" %}
+{% block content %}
+
+<style>
+  .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+  .page-header h2 { font-size:22px; color:#0d2137; margin:0; }
+  .header-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+  .search-wrap { display:flex; align-items:center; background:white; border:1.5px solid #e0e8f0; border-radius:10px; overflow:hidden; transition:border 0.2s; }
+  .search-wrap:focus-within { border-color:#4da3d9; box-shadow:0 0 0 4px rgba(77,163,217,0.1); }
+  .search-wrap input { border:none; outline:none; padding:10px 14px; font-size:14px; font-family:inherit; width:220px; background:transparent; color:#333; }
+  .search-wrap .search-icon { padding:10px 12px; color:#aaa; font-size:16px; }
+  .search-wrap .clear-btn { padding:6px 10px; background:none; border:none; color:#aaa; cursor:pointer; font-size:16px; display:none; }
+  .search-wrap .clear-btn:hover { color:#e74c3c; }
+
+  .badge-count { background:#4da3d9; color:white; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:700; }
+
+  .table-card { background:white; border-radius:20px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.09); }
+  .table-card table { width:100%; border-collapse:collapse; }
+  .table-card thead tr { background:linear-gradient(135deg,#0d2137,#1a6fa8) !important; }
+  .table-card thead tr th { background:transparent !important; color:white !important; }
+  .table-card th { padding:15px 16px; color:white; font-size:13px; font-weight:600; text-align:left; cursor:pointer; user-select:none; white-space:nowrap; }
+  .table-card th:hover { background:rgba(255,255,255,0.1); }
+  .table-card th .sort-icon { margin-left:4px; opacity:0.6; }
+  .table-card td { padding:13px 16px; border-bottom:1px solid #f0f0f0; font-size:14px; color:#444; }
+  .table-card tr:last-child td { border-bottom:none; }
+  .table-card tbody tr { transition:background 0.15s; }
+  .table-card tbody tr:hover td { background:#f0f8ff; }
+  .table-card tbody tr.hidden-row { display:none; }
+
+  .highlight { background:#fff3cd; border-radius:3px; padding:0 2px; font-weight:700; color:#0d2137; }
+
+  .subject-tag { background:#e8f0fe; color:#1a6fa8; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+
+  .btn-add { padding:10px 20px; background:linear-gradient(135deg,#0d2137,#1a6fa8); color:white; border:none; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; transition:all 0.2s; }
+  .btn-add:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(26,111,168,0.3); }
+  .btn-del { padding:6px 14px; background:#fff0f0; color:#e74c3c; border:1px solid #ffd0d0; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; transition:all 0.2s; }
+  .btn-del:hover { background:#e74c3c; color:white; border-color:#e74c3c; }
+  .btn-report { padding:6px 14px; background:#e8f4ff; color:#1a6fa8; border:1px solid #bee3f8; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; border:none; font-family:inherit; transition:all 0.2s; }
+  .btn-report:hover { background:#1a6fa8; color:white; }
+  .action-btns { display:flex; gap:6px; align-items:center; }
+
+  /* MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal-box{background:white;border-radius:22px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,0.3);animation:modalIn 0.3s ease;}
+  @keyframes modalIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .modal-head{background:linear-gradient(135deg,#0d2137,#1a6fa8);padding:22px 28px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;border-radius:22px 22px 0 0;}
+  .modal-head h3{font-family:'Playfair Display',serif;color:white;font-size:19px;margin:0;}
+  .modal-head p{color:rgba(255,255,255,0.65);font-size:12px;margin:4px 0 0;}
+  .modal-head-btns{display:flex;gap:10px;align-items:center;}
+  .btn-print{padding:8px 18px;background:#f2b705;color:#0d2137;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .btn-close{width:34px;height:34px;background:rgba(255,255,255,0.15);border:none;color:white;border-radius:8px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .btn-close:hover{background:rgba(255,255,255,0.25);}
+  .modal-body{padding:26px 28px;}
+  .r-sec{margin-bottom:22px;}
+  .r-sec-title{font-size:11px;font-weight:700;color:#1a6fa8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;padding-bottom:7px;border-bottom:2px solid #f0f8ff;}
+  .r-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .r-info-item{background:#f8fbff;border-radius:10px;padding:12px 14px;border-left:3px solid #4da3d9;}
+  .r-info-item .rl{font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;margin-bottom:3px;}
+  .r-info-item .rv{font-size:14px;font-weight:600;color:#0d2137;}
+
+  .empty-state { text-align:center; padding:50px 20px; color:#aaa; }
+  .empty-state .ei { font-size:44px; margin-bottom:10px; }
+  .results-info { font-size:13px; color:#888; padding:10px 16px; background:#f8fbff; border-bottom:1px solid #f0f0f0; }
+  .results-info span { font-weight:700; color:#1a6fa8; }
+</style>
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <h2>👩‍🏫 Teachers</h2>
+    <span class="badge-count" id="totalBadge">{{ teachers|length }}</span>
+  </div>
+  <div class="header-actions">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by name, subject or ID..." oninput="doSearch(this.value)">
+      <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+    <a href="/admin/add-teacher" class="btn-add">➕ Add Teacher</a>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="results-info" id="resultsInfo" style="display:none;">
+    Showing <span id="matchCount">0</span> result(s) for "<span id="searchTerm"></span>"
+  </div>
+
+  {% if teachers %}
+  <table id="teacherTable">
+    <thead>
+      <tr>
+        <th onclick="sortTable(0)">ID <span class="sort-icon">↕</span></th>
+        <th onclick="sortTable(1)">Name <span class="sort-icon">↕</span></th>
+        <th onclick="sortTable(2)">Qualification <span class="sort-icon">↕</span></th>
+        <th onclick="sortTable(3)">Subject <span class="sort-icon">↕</span></th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="teacherBody">
+      {% for t in teachers %}
+      <tr data-id="{{ t.id }}" data-name="{{ t.name|lower }}" data-subject="{{ (t.subject or '')|lower }}"
+          data-teacher='{
+            "id":{{ t.id }},
+            "name":"{{ t.name|replace('"',"'") }}",
+            "qualification":"{{ (t.qualification or '')|replace('"',"'") }}",
+            "subject":"{{ (t.subject or '')|replace('"',"'") }}",
+            "contact":"{{ t.contact_no or t.contact or '' }}",
+            "email":"{{ t.email or '' }}"
+          }'>
+        <td>#{{ t.id }}</td>
+        <td><strong>{{ t.name }}</strong></td>
+        <td>{{ t.qualification or '—' }}</td>
+        <td><span class="subject-tag">{{ t.subject or '—' }}</span></td>
+        <td>{{ t.contact_no or t.contact or '—' }}</td>
+        <td>
+          {% if t.email %}
+          <a href="mailto:{{ t.email }}" style="color:#1a6fa8;text-decoration:none;">{{ t.email }}</a>
+          {% else %}—{% endif %}
+        </td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-report" onclick="openReport(this.closest('tr'))">📋 Report</button>
+            <a href="/admin/delete-teacher/{{ t.id }}"
+               class="btn-del"
+               onclick="return confirm('Delete {{ t.name }}? This cannot be undone.')">
+               🗑 Delete
+            </a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="empty-state" id="noResults" style="display:none;">
+    <div class="ei">🔍</div>
+    <p>No teachers found matching your search.</p>
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <div class="ei">👩‍🏫</div>
+    <p>No teachers added yet. <a href="/admin/add-teacher" style="color:#1a6fa8;font-weight:600;">Add the first teacher →</a></p>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+function doSearch(query) {
+  const q = query.trim().toLowerCase();
+  const rows = document.querySelectorAll('#teacherBody tr');
+  const clearBtn = document.getElementById('clearBtn');
+  const resultsInfo = document.getElementById('resultsInfo');
+  const noResults = document.getElementById('noResults');
+  const totalBadge = document.getElementById('totalBadge');
+
+  clearBtn.style.display = q ? 'block' : 'none';
+  let matchCount = 0;
+
+  rows.forEach(row => {
+    const id      = row.getAttribute('data-id') || '';
+    const name    = row.getAttribute('data-name') || '';
+    const subject = row.getAttribute('data-subject') || '';
+    const rowText = row.textContent.toLowerCase();
+
+    const matches = !q || id.includes(q) || name.includes(q) || subject.includes(q) || rowText.includes(q);
+    row.classList.toggle('hidden-row', !matches);
+    if (matches) matchCount++;
+
+    // Highlight name
+    const nameCell = row.cells[1];
+    if (nameCell) {
+      const orig = nameCell.querySelector('strong') ? nameCell.querySelector('strong').textContent : nameCell.textContent;
+      if (q && orig.toLowerCase().includes(q)) {
+        const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        nameCell.innerHTML = '<strong>' + orig.replace(regex, '<span class="highlight">$1</span>') + '</strong>';
+      } else {
+        nameCell.innerHTML = '<strong>' + orig.replace(/<[^>]+>/g, '') + '</strong>';
+      }
+    }
+  });
+
+  totalBadge.textContent = matchCount;
+
+  if (q) {
+    resultsInfo.style.display = 'block';
+    document.getElementById('matchCount').textContent = matchCount;
+    document.getElementById('searchTerm').textContent = query.trim();
+  } else {
+    resultsInfo.style.display = 'none';
+    totalBadge.textContent = rows.length;
+  }
+
+  noResults.style.display = (q && matchCount === 0) ? 'block' : 'none';
+}
+
+function clearSearch() {
+  const input = document.getElementById('searchInput');
+  input.value = '';
+  doSearch('');
+  input.focus();
+}
+
+let sortDir = {};
+function sortTable(col) {
+  const tbody = document.getElementById('teacherBody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  const asc = !sortDir[col];
+  sortDir = {};
+  sortDir[col] = asc;
+
+  rows.sort((a, b) => {
+    const av = a.cells[col]?.textContent.trim() || '';
+    const bv = b.cells[col]?.textContent.trim() || '';
+    const an = parseFloat(av.replace('#','')), bn = parseFloat(bv.replace('#',''));
+    if (!isNaN(an) && !isNaN(bn)) return asc ? an - bn : bn - an;
+    return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+
+  document.querySelectorAll('#teacherTable th .sort-icon').forEach((ic, i) => {
+    ic.textContent = i === col ? (asc ? '↑' : '↓') : '↕';
+  });
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Escape') clearSearch();
+});
+</script>
+
+
+<!-- REPORT MODAL -->
+<div class="modal-overlay" id="reportModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="rName">Teacher Report</h3>
+        <p id="rMeta"></p>
+      </div>
+      <div class="modal-head-btns">
+        <button class="btn-print" onclick="printReport()">🖨️ Print / PDF</button>
+        <button class="btn-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+function openReport(row) {
+  const t = JSON.parse(row.getAttribute('data-teacher'));
+  window._currentTeacher = t;
+  document.getElementById('rName').textContent = t.name;
+  document.getElementById('rMeta').textContent = 'Teacher ID: #' + t.id + '  |  ' + (t.subject || 'No Subject') + '  |  Generated: ' + new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="r-sec">
+      <div class="r-sec-title">👩‍🏫 Teacher Information</div>
+      <div class="r-info-grid">
+        <div class="r-info-item"><div class="rl">Teacher ID</div><div class="rv">#${t.id}</div></div>
+        <div class="r-info-item"><div class="rl">Full Name</div><div class="rv">${t.name}</div></div>
+        <div class="r-info-item"><div class="rl">Subject</div><div class="rv">${t.subject||'—'}</div></div>
+        <div class="r-info-item"><div class="rl">Qualification</div><div class="rv">${t.qualification||'—'}</div></div>
+        <div class="r-info-item"><div class="rl">Contact</div><div class="rv">${t.contact||'—'}</div></div>
+        <div class="r-info-item"><div class="rl">Email</div><div class="rv">${t.email ? '<a href="mailto:'+t.email+'" style="color:#1a6fa8;">'+t.email+'</a>' : '—'}</div></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('reportModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('reportModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('reportModal')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function printReport() {
+  const t = window._currentTeacher;
+  if (!t) return;
+  const now = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+  const time = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+  const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Profile — ${t.name}</title>
+  <style>
+    @page { margin:0; size:A4; }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { font-family:'Segoe UI',Arial,sans-serif; background:white; color:#222; }
+  </style>
+</head>
+<body>
+
+<div style="background:linear-gradient(90deg,#0d2137,#1a6fa8,#4da3d9,#f2b705);height:6px;"></div>
+
+<div style="background:linear-gradient(135deg,#0d2137 0%,#1a6fa8 55%,#4da3d9 100%);padding:30px 40px 24px;display:flex;justify-content:space-between;align-items:flex-start;">
+  <div>
+    <div style="background:rgba(242,183,5,0.25);color:#f2b705;display:inline-block;padding:3px 14px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">TEACHER PROFILE</div>
+    <h1 style="color:white;font-size:26px;font-weight:700;margin-bottom:4px;">${t.name}</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:12px;">Teacher ID: #${t.id} &nbsp;·&nbsp; Subject: ${t.subject||'—'} &nbsp;·&nbsp; ${t.qualification||'—'}</p>
+  </div>
+  <div style="text-align:right;">
+    <div style="color:white;font-size:13px;font-weight:700;margin-bottom:4px;">Children of the World (India) Trust</div>
+    <div style="color:rgba(255,255,255,0.65);font-size:11px;line-height:1.6;">Vishwabalak Kendra, Sector 12<br>Nerul (West), Navi Mumbai – 400706<br>9004691095</div>
+    <div style="color:rgba(255,255,255,0.5);font-size:10px;margin-top:8px;">Generated: ${now}</div>
+  </div>
+</div>
+
+<div style="padding:28px 40px;">
+
+  <div style="margin-bottom:26px;">
+    <div style="font-size:11px;font-weight:700;color:#1a6fa8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e8f4ff;">👩‍🏫 Teacher Information</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      ${[
+        ['Teacher ID', '#'+t.id],
+        ['Full Name', t.name],
+        ['Subject', t.subject||'—'],
+        ['Qualification', t.qualification||'—'],
+        ['Contact', t.contact||'—'],
+        ['Email', t.email||'—']
+      ].map(([l,v])=>`
+        <div style="background:#f8fbff;border-radius:10px;padding:14px;border-top:3px solid #4da3d9;">
+          <div style="font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;">${l}</div>
+          <div style="font-size:13px;font-weight:600;color:#0d2137;">${v}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div style="margin-bottom:26px;">
+    <div style="font-size:11px;font-weight:700;color:#1a6fa8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e8f4ff;">📘 Role & Contribution</div>
+    <div style="background:#f8fbff;border-radius:10px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <span style="background:linear-gradient(135deg,#0d2137,#1a6fa8);color:white;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">📚</span>
+        <div><div style="font-size:13px;font-weight:700;color:#0d2137;margin-bottom:3px;">Academic Teaching</div><div style="font-size:12px;color:#666;">Teaches ${t.subject||'assigned subject'} to students at CWIT</div></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <span style="background:linear-gradient(135deg,#0d2137,#1a6fa8);color:white;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🎯</span>
+        <div><div style="font-size:13px;font-weight:700;color:#0d2137;margin-bottom:3px;">Student Mentoring</div><div style="font-size:12px;color:#666;">Guides and mentors underprivileged children</div></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <span style="background:linear-gradient(135deg,#0d2137,#1a6fa8);color:white;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">📊</span>
+        <div><div style="font-size:13px;font-weight:700;color:#0d2137;margin-bottom:3px;">Performance Tracking</div><div style="font-size:12px;color:#666;">Monitors and records student academic progress</div></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <span style="background:linear-gradient(135deg,#0d2137,#1a6fa8);color:white;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🤝</span>
+        <div><div style="font-size:13px;font-weight:700;color:#0d2137;margin-bottom:3px;">Community Involvement</div><div style="font-size:12px;color:#666;">Participates in events and development programs</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0d2137,#1a6fa8);border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="color:white;">
+      <div style="font-size:10px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Organization</div>
+      <div style="font-size:14px;font-weight:700;">Children of the World (India) Trust</div>
+    </div>
+    <div style="text-align:center;color:white;">
+      <div style="font-size:10px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Report Type</div>
+      <div style="font-size:14px;font-weight:700;">Teacher Profile</div>
+    </div>
+    <div style="text-align:right;color:white;">
+      <div style="font-size:10px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Date</div>
+      <div style="font-size:14px;font-weight:700;">${now}</div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin:0 40px;padding:14px 0;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+  <div>
+    <span style="font-size:11px;font-weight:700;color:#1a6fa8;">Children of the World (India) Trust</span>
+    <span style="font-size:10px;color:#aaa;"> &nbsp;·&nbsp; cwit.vishwabalak@gmail.com &nbsp;·&nbsp; 9004691095</span>
+  </div>
+  <span style="font-size:10px;color:#aaa;">Official Teacher Profile &nbsp;·&nbsp; ${now}</span>
+</div>
+
+<div style="background:linear-gradient(90deg,#0d2137,#1a6fa8,#4da3d9,#f2b705);height:4px;margin-top:14px;"></div>
+
+</body></html>`;
+
+  const win = window.open('', '_blank', 'width=900,height=700');
+  win.document.write(html);
+  win.document.close();
+  win.onload = function() { win.focus(); win.print(); };
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+
+<style>
+  .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+  .page-header h2 { font-size:22px; color:#0d2137; }
+  .badge-count { background:#4da3d9; color:white; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:700; }
+  .table-card { background:white; border-radius:20px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.09); }
+  .table-card table { width:100%; border-collapse:collapse; }
+  .table-card thead tr { background:linear-gradient(135deg,#0d2137,#1a6fa8); }
+  .table-card th { padding:16px 18px; color:white; font-size:13px; font-weight:600; text-align:left; }
+  .table-card td { padding:14px 18px; border-bottom:1px solid #f0f0f0; font-size:14px; color:#444; vertical-align:top; }
+  .table-card tr:last-child td { border-bottom:none; }
+  .table-card tbody tr:hover td { background:#f8fbff; }
+  .msg-cell { max-width:300px; line-height:1.6; }
+  .date-badge { background:#f0f8ff; color:#1a6fa8; padding:4px 10px; border-radius:8px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .empty-state { text-align:center; padding:60px 20px; color:#999; }
+  .empty-state .empty-icon { font-size:48px; margin-bottom:12px; }
+</style>
+
+<div class="page-header">
+  <h2>💬 Feedback Messages</h2>
+  <span class="badge-count">{{ feedbacks|length }} messages</span>
+</div>
+
+<div class="table-card">
+  {% if feedbacks %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in feedbacks %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><strong>{{ f.name }}</strong></td>
+        <td><a href="mailto:{{ f.email }}" style="color:#1a6fa8;">{{ f.email }}</a></td>
+        <td class="msg-cell">{{ f.message }}</td>
+        <td><span class="date-badge">{{ f.date if f.date else 'N/A' }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>No feedback messages yet.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

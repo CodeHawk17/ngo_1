@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Children of the World (India) Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;min-height:100vh;background:linear-gradient(135deg,#0d2137 0%,#1a6fa8 55%,#4da3d9 100%);display:flex;align-items:center;justify-content:center;padding:20px;}
+    .card{background:white;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,0.3);width:100%;max-width:480px;overflow:hidden;animation:fadeUp 0.5s ease;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .card-top{background:linear-gradient(135deg,#0d2137,#1a6fa8);padding:34px 40px 26px;text-align:center;}
+    .card-top img{width:60px;height:60px;object-fit:contain;background:white;border-radius:14px;padding:8px;margin-bottom:12px;}
+    .card-top h2{color:white;font-family:'Playfair Display',serif;font-size:22px;margin-bottom:4px;}
+    .card-top p{color:rgba(255,255,255,0.65);font-size:13px;}
+    .card-body{padding:32px 40px 36px;}
+    .alert{padding:12px 16px;border-radius:10px;font-size:13.5px;font-weight:500;margin-bottom:18px;}
+    .alert-error{background:#fff0f0;border-left:4px solid #e74c3c;color:#c0392b;}
+    .alert-success{background:#e8f8f0;border-left:4px solid #27ae60;color:#1e8449;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .fg{margin-bottom:16px;}
+    .fg label{display:block;font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+    .fg label .req{color:#e74c3c;margin-left:2px;}
+    .fg input{width:100%;padding:12px 14px;border:1.5px solid #e0e8f0;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:#333;background:#fafcff;transition:all 0.2s;}
+    .fg input:focus{outline:none;border-color:#4da3d9;background:white;box-shadow:0 0 0 4px rgba(77,163,217,0.1);}
+    .fg input.err{border-color:#e74c3c;background:#fff8f8;}
+    .fg .emsg{color:#e74c3c;font-size:11.5px;margin-top:4px;display:none;}
+    .fg input.err ~ .emsg{display:block;}
+    .strength-bar{height:4px;border-radius:4px;background:#eee;overflow:hidden;margin-top:7px;}
+    .strength-fill{height:100%;width:0;border-radius:4px;transition:all 0.3s;}
+    .strength-txt{font-size:11px;font-weight:600;margin-top:3px;}
+    .submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,#0d2137,#1a6fa8);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.3s;margin-top:6px;}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,111,168,0.4);}
+    .card-foot{text-align:center;padding:16px 40px 24px;font-size:13px;color:#888;border-top:1px solid #f0f0f0;}
+    .card-foot a{color:#1a6fa8;font-weight:600;text-decoration:none;}
+    .card-foot a:hover{text-decoration:underline;}
+    @media(max-width:500px){.form-row{grid-template-columns:1fr;}.card-body{padding:24px 24px 30px;}.card-top{padding:28px 24px 22px;}}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-top">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo">
+    <h2>Create Account</h2>
+    <p>Register to submit feedback for CWIT</p>
+  </div>
+  <div class="card-body">
+
+    {% if error %}
+    <div class="alert alert-error">⚠️ {{ error }}</div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success">✅ {{ success }} <a href="/user-login" style="color:#1e8449;font-weight:700;">Login now →</a></div>
+    {% endif %}
+
+    <form method="POST" id="regForm" novalidate>
+      <div class="form-row">
+        <div class="fg">
+          <label>First Name <span class="req">*</span></label>
+          <input name="first_name" id="fname" placeholder="Rahul" required>
+          <div class="emsg">Enter first name.</div>
+        </div>
+        <div class="fg">
+          <label>Last Name</label>
+          <input name="last_name" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Username <span class="req">*</span></label>
+        <input name="username" id="uname" placeholder="rahul123" required autocomplete="off">
+        <div class="emsg">Username must be 3+ characters (letters/numbers only).</div>
+      </div>
+      <div class="fg">
+        <label>Email Address <span class="req">*</span></label>
+        <input name="email" id="uemail" type="email" placeholder="rahul@email.com" required>
+        <div class="emsg">Enter a valid email address.</div>
+      </div>
+      <div class="fg">
+        <label>Password <span class="req">*</span></label>
+        <input name="password" id="upw" type="password" placeholder="Min 6 characters" required>
+        <div class="strength-bar"><div class="strength-fill" id="sf"></div></div>
+        <div class="strength-txt" id="st"></div>
+        <div class="emsg">Password must be at least 6 characters.</div>
+      </div>
+      <div class="fg">
+        <label>Confirm Password <span class="req">*</span></label>
+        <input name="confirm_password" id="ucpw" type="password" placeholder="Re-enter password" required>
+        <div class="emsg">Passwords do not match.</div>
+      </div>
+      <button type="submit" class="submit-btn">Create Account →</button>
+    </form>
+  </div>
+  <div class="card-foot">
+    Already have an account? <a href="/user-login">Login here</a> &nbsp;|&nbsp; <a href="/">← Home</a>
+  </div>
+</div>
+<script>
+document.getElementById('upw').addEventListener('input', function(){
+  const pw=this.value, sf=document.getElementById('sf'), st=document.getElementById('st');
+  let s=0;
+  if(pw.length>=6)s++; if(pw.length>=10)s++; if(/[A-Z]/.test(pw))s++; if(/[0-9]/.test(pw))s++; if(/[^A-Za-z0-9]/.test(pw))s++;
+  const lvl=[{p:'20%',c:'#e74c3c',t:'Very Weak'},{p:'40%',c:'#e67e22',t:'Weak'},{p:'60%',c:'#f2b705',t:'Fair'},{p:'80%',c:'#2ecc71',t:'Strong'},{p:'100%',c:'#27ae60',t:'Very Strong'}];
+  const l=lvl[Math.min(s-1,4)]||{p:'0%',c:'#eee',t:''};
+  sf.style.width=pw.length?l.p:'0%'; sf.style.background=l.c;
+  st.textContent=pw.length?l.t:''; st.style.color=l.c;
+});
+document.getElementById('regForm').addEventListener('submit',function(e){
+  let ok=true;
+  const v=(id,test)=>{const el=document.getElementById(id);if(!test(el.value)){el.classList.add('err');ok=false;}else el.classList.remove('err');};
+  v('fname',v=>v.trim().length>=1);
+  v('uname',v=>/^[a-zA-Z0-9_]{3,}$/.test(v.trim()));
+  v('uemail',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  v('upw',v=>v.length>=6);
+  const pw=document.getElementById('upw').value, cpw=document.getElementById('ucpw');
+  if(cpw.value!==pw){cpw.classList.add('err');ok=false;}else cpw.classList.remove('err');
+  if(!ok)e.preventDefault();
+});
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>el.classList.remove('err')));
+</script>
+</body>
+</html>
